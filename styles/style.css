@@ -1,0 +1,309 @@
+/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
+
+.page {
+  background-color: var(--bg-color);
+  background-image: var(--bg-image);
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--text-color);
+  font-family: var(--main-font);
+  font-size: var(--main-font-size);
+  line-height: var(--main-line-height);
+}
+
+/* Декоративные уголки и высота полноэкранных зон */
+
+.decorative-zone {
+  position: relative;
+  block-size: 100vh;
+  min-block-size: 668px;
+}
+
+.decorative-zone::before,
+.decorative-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: var(--corner-size);
+  block-size: var(--corner-size);
+}
+
+.decorative-zone::before {
+  inset-block-end: var(--page-padding);
+  inset-inline-start: var(--page-padding);
+  border-block-end: 1px solid var(--decor-color);
+  border-inline-start: 1px solid var(--decor-color);
+}
+
+.decorative-zone::after {
+  inset-block-start: var(--page-padding);
+  inset-inline-end: var(--page-padding);
+  border-block-start: 1px solid var(--decor-color);
+  border-inline-end: 1px solid var(--decor-color);
+}
+
+/* Шапка */
+
+.header {
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr auto;
+  align-items: center;
+  justify-items: end;
+  padding: var(--page-padding);
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--main-gap);
+}
+
+.header__theme-menu-button {
+  padding: 1.5px 13px;
+  border: none;
+  background-color: transparent;
+  color: var(--button-color);
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  outline: 1px solid var(--button-hover-border);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end: 1px solid var(--button-color);
+}
+
+.header__theme-menu-button_active {
+  outline: 1px solid var(--button-color);
+  pointer-events: none;
+}
+
+.header__title {
+  color: var(--heading-color);
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.825;
+  font-weight: 700;
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.shadowed-title {
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header__description {
+  inline-size: 100%;
+}
+
+.header__rec {
+  position: absolute;
+  display: var(--rec-display);
+  inset-block-start: var(--page-padding);
+  inset-inline-end: calc(var(--page-padding) + 28px);
+  color: var(--decor-color);
+  text-transform: uppercase;
+}
+
+.header__rec::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 9px;
+  inset-inline-end: -18px;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: var(--decor-color);
+  box-shadow: 0 0 4px 2px var(--decor-color);
+}
+
+/* Общий декоративный класс для плашек */
+
+.title-decor {
+  background-color: var(--accent-color);
+  color: var(--card-title-color);
+  font-size: var(--main-font-size);
+  font-weight: 700;
+  line-height: var(--main-line-height);
+}
+
+/* Контент */
+
+.content {
+  display: grid;
+  gap: var(--sections-gap);
+  padding: var(--content-padding-block) var(--page-padding);
+}
+
+.section {
+  display: grid;
+  gap: var(--cards-gap);
+}
+
+.section__title {
+  color: var(--accent-color);
+  font-size: var(--main-font-size);
+  font-weight: 700;
+  line-height: var(--main-line-height);
+}
+
+.card-list {
+  display: grid;
+  gap: var(--cards-gap);
+}
+
+.card {
+  display: grid;
+  align-items: start;
+  gap: var(--main-gap);
+}
+
+.card__title {
+  font-size: var(--main-font-size);
+  font-weight: 700;
+  line-height: var(--main-line-height);
+}
+
+.card__title_regular {
+  font-weight: 400;
+}
+
+.card__text {
+  font-size: var(--main-font-size);
+  font-weight: 400;
+  line-height: var(--main-line-height);
+}
+
+.card__link {
+  text-decoration: none;
+  text-shadow: 2px 2px var(--accent-color);
+}
+
+.card__link:hover {
+  border-block-end: 1px solid var(--text-color);
+}
+
+.card__link:focus {
+  outline: none;
+}
+
+.card__link:focus-visible {
+  outline: 1px solid var(--text-color);
+}
+
+/* Галерея */
+
+.gallery {
+  display: grid;
+  gap: var(--page-padding);
+}
+
+.gallery__image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Подвал */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--page-padding);
+}
+
+.footer__title {
+  color: var(--heading-color);
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.825;
+  font-weight: 700;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+/* Совсем узкие экраны: не даём заголовку вылезти за вьюпорт */
+
+@media (width < 375px) {
+  .header__title,
+  .footer__title {
+    font-size: 6rem;
+  }
+}
+
+/* Планшет */
+
+@media (width >= 768px) {
+  :root {
+    --page-padding: 20px;
+    --content-padding-block: 60px;
+    --sections-gap: 80px;
+  }
+
+  .header__title {
+    justify-self: start;
+    margin-inline-start: calc(-1 * var(--page-padding));
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+
+  .header__description {
+    inline-size: calc(100% / 2);
+  }
+
+  .section_primary,
+  .section_tertiary {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .section_secondary .section__title {
+    inline-size: calc(100% / 3 - var(--cards-gap));
+  }
+
+  .section_gallery .card {
+    gap: var(--cards-gap);
+  }
+
+  .gallery__image:first-child {
+    grid-column: span 2;
+  }
+
+  .gallery__image:nth-child(2) {
+    grid-row: span 2;
+  }
+
+  .gallery__image:nth-child(3) {
+    grid-row: span 2;
+  }
+
+  .gallery__image:last-child {
+    grid-column: 2 / 4;
+    grid-row: 3;
+  }
+}
+
+/* Десктоп */
+
+@media (width >= 1024px) {
+  .section_primary,
+  .section_tertiary {
+    grid-template-columns: calc((100% - var(--cards-gap) * 2) / 3) 1fr;
+  }
+
+  .section_secondary .card-list {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+
+  .header__theme-menu {
+    align-self: start;
+    justify-self: center;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+}

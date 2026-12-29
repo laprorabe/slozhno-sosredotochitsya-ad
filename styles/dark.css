@@ -1,0 +1,27 @@
+:root.theme-dark {
+  --bg-color: #000028;
+  --bg-image: url('../images/cover-image-dark.png');
+  --text-color: #f1b2ce;
+  --heading-color: #db00ff;
+  --accent-color: #ff0070;
+  --decor-color: #ff0070;
+  --button-color: #ff0070;
+  --button-hover-border: #ff007066;
+  --card-title-color: #000028;
+  --rec-display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #000028;
+    --bg-image: url('../images/cover-image-dark.png');
+    --text-color: #f1b2ce;
+    --heading-color: #db00ff;
+    --accent-color: #ff0070;
+    --decor-color: #ff0070;
+    --button-color: #ff0070;
+    --button-hover-border: #ff007066;
+    --card-title-color: #000028;
+    --rec-display: block;
+  }
+}
